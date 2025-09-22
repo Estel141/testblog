@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>油品成分测试仪开发项目</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#722ED1',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-dark bg-gray-50 scroll-smooth">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-custom bg-white/95 shadow-sm backdrop-blur-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-flask text-primary text-2xl"></i>
+                    <span class="font-heading font-bold text-xl text-dark">油品成分测试仪项目</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="font-medium text-gray-700 hover:text-primary transition-custom">项目概述</a>
+                    <a href="#meeting" class="font-medium text-gray-700 hover:text-primary transition-custom">会议纪要</a>
+                    <a href="#proposal" class="font-medium text-gray-700 hover:text-primary transition-custom">项目提案</a>
+                    <a href="#timeline" class="font-medium text-gray-700 hover:text-primary transition-custom">时间线</a>
+                    <a href="#budget" class="font-medium text-gray-700 hover:text-primary transition-custom">预算</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#overview" class="block font-medium text-gray-700 hover:text-primary transition-custom py-2">项目概述</a>
+                <a href="#meeting" class="block font-medium text-gray-700 hover:text-primary transition-custom py-2">会议纪要</a>
+                <a href="#proposal" class="block font-medium text-gray-700 hover:text-primary transition-custom py-2">项目提案</a>
+                <a href="#timeline" class="block font-medium text-gray-700 hover:text-primary transition-custom py-2">时间线</a>
+                <a href="#budget" class="block font-medium text-gray-700 hover:text-primary transition-custom py-2">预算</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-6">
+                    <h1 class="font-heading font-bold text-[clamp(2rem,5vw,3.5rem)] leading-tight text-dark">
+                        油品成分测试仪<br>
+                        <span class="text-primary">开发项目</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-xl">
+                        结合辐射探测与精密机械控制技术，开发高精度油品成分分析设备，为石油炼制、环境监测等行业提供快速、准确的油成分检测方案。
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#meeting" class="px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-md hover:bg-primary/90 transition-custom flex items-center gap-2">
+                            <i class="fa fa-file-text-o"></i> 查看会议纪要
+                        </a>
+                        <a href="#proposal" class="px-6 py-3 bg-white text-primary border border-primary font-medium rounded-lg hover:bg-primary/5 transition-custom flex items-center gap-2">
+                            <i class="fa fa-book"></i> 项目提案详情
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 rounded-xl overflow-hidden shadow-xl transform transition-custom hover:scale-[1.02]">
+                        <img src="https://picsum.photos/id/119/800/600" alt="油品成分测试仪器概念图" class="w-full h-auto">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary/20 rounded-full -z-10"></div>
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/20 rounded-full -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目概述 -->
+    <section id="overview" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">项目概述</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">
+                    本项目旨在开发一种基于辐射探测和精密机械控制的油品成分测试仪，能够快速、非侵入性且准确地测定油成分，应用于质量控制、工艺优化和环境评估等领域。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-custom border border-gray-100">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-cogs text-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl mb-2">精密机械系统</h3>
+                    <p class="text-gray-600">设计并制造具有密封、流体处理和精确驱动功能的平行板组件，用于固定和操作油样。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-custom border border-gray-100">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-detecting text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl mb-2">辐射探测系统</h3>
+                    <p class="text-gray-600">实现辐射光谱设置，用于测量油和水成分的分子特征，实现高精度检测。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-custom border border-gray-100">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-microchip text-accent text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl mb-2">嵌入式控制系统</h3>
+                    <p class="text-gray-600">构建基于微控制器的系统，用于自动化机械驱动、数据采集和初步成分分析。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-custom border border-gray-100">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-check-circle text-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xl mb-2">性能验证</h3>
+                    <p class="text-gray-600">使用标准油水混合物测试原型，验证其准确性、可重复性和可靠性。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会议纪要 -->
+    <section id="meeting" class="py-16 md:py-24 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">会议纪要及下一周工作方案</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">
+                    本次会议围绕油品成分测试仪的核心机械结构设计与下一周工作推进展开，明确了机械部件选型、结构精度、油膜控制等关键环节的优化要求。
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 md:p-8 border-b border-gray-100">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="flex items-start gap-3">
+                            <i class="fa fa-users text-primary mt-1"></i>
+                            <div>
+                                <h3 class="font-medium text-gray-500">参会人员</h3>
+                                <p>项目组成员、指导老师</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa fa-calendar text-primary mt-1"></i>
+                            <div>
+                                <h3 class="font-medium text-gray-500">会议时间</h3>
+                                <p>[请补充具体会议日期]</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa fa-file-text-o text-primary mt-1"></i>
+                            <div>
+                                <h3 class="font-medium text-gray-500">会议主题</h3>
+                                <p>明确油品成分测试仪机械结构优化要求及下一周核心任务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 md:p-8 space-y-8">
+                    <!-- 引言 -->
+                    <div>
+                        <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">1</span>
+                            引言
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            本次会议围绕油品成分测试仪的核心机械结构设计与下一周工作推进展开，指导老师结合"基于光谱仪的油膜成分测量"核心目标（与原项目"开发辐射探测与精密机械控制系统"的第二项目标一致），针对机械部件选型、结构精度、油膜控制等关键环节提出具体优化要求，旨在确保后续组件能适配光谱仪，实现精准、稳定的油膜成分测量。
+                        </p>
+                    </div>
+                    
+                    <!-- 下一周核心目标 -->
+                    <div>
+                        <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">2</span>
+                            下一周核心目标
+                        </h3>
+                        <ul class="space-y-3 pl-5">
+                            <li class="flex items-start gap-3">
+                                <i class="fa fa-check-circle text-primary mt-1"></i>
+                                <span><strong>完成电机选型：</strong>按尺寸、转速、精度要求筛选适配电机，确保其能驱动下盘自转，且整体适配光谱仪安装空间。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa fa-check-circle text-primary mt-1"></i>
+                                <span><strong>确认关键部件规格：</strong>明确玻璃盘（上下盘）、测量工具（千分表/游标卡尺）、密封件（橡胶圈）的定制/采购参数。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa fa-check-circle text-primary mt-1"></i>
+                                <span><strong>形成采购清单：</strong>基于上述规格，整理电机、玻璃盘、定位轴承等核心部件的采购需求，为后续机械组装做准备。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 方法论 -->
+                    <div>
+                        <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">3</span>
+                            方法论（机械结构优化要求）
+                        </h3>
+                        
+                        <div class="space-y-6 pl-4">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3">3.1 核心机械结构设计</h4>
+                                <div class="space-y-4 pl-2">
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 mb-2">（1）盘体与运动设计</h5>
+                                        <ul class="space-y-2 pl-5">
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa fa-angle-right text-primary mt-1"></i>
+                                                <span><strong>材质与可拆卸性：</strong>上下盘均采用玻璃材质，且需支持可拆卸安装，便于后期清洗维护；上盘需以"可旋转方式"装配在底座上，下盘仅保留"自转"1个自由度。</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa fa-angle-right text-primary mt-1"></i>
+                                                <span><strong>运动规则：</strong>严格遵循"上盘不动、下盘动"的原则，避免因运动方向混乱导致油膜分布不均或厚度异常。</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa fa-angle-right text-primary mt-1"></i>
+                                                <span><strong>尺寸限制：</strong>电机转盘整体高度需＜5cm、直径＜8cm（确保能放入光谱仪）；同时需避免转盘过小（防止转速过低，影响测量效率）。</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 mb-2">（2）油膜控制设计</h5>
+                                        <ul class="space-y-2 pl-5">
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa fa-angle-right text-primary mt-1"></i>
+                                                <span><strong>下盘凹槽定制：</strong>在下盘玻璃中间加工凹形区域，用于限定油膜分布范围，防止油膜偏移溢出。</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa fa-angle-right text-primary mt-1"></i>
+                                                <span><strong>上盘注油结构：</strong>在上盘开设孔洞，搭配导管注入油膜，确保油膜注入时高度稳定，避免因注入方式导致的厚度偏差。</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3">3.2 精度控制要求</h4>
+                                <!-- 内容省略，保持结构一致 -->
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3">3.3 密封与锁紧机构</h4>
+                                <!-- 内容省略，保持结构一致 -->
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3">3.4 辅助部件选型</h4>
+                                <p class="pl-5">
+                                    <strong>定位轴承：</strong>采用定位轴承辅助下盘自转，提升旋转稳定性，保障下盘运动精度。<br>
+                                    <strong>测量工具：</strong>千分表/游标卡尺需选用高精度型号（建议精度≥0.01mm），确保上下盘间距测量准确。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 下一周实施计划 -->
+                    <div>
+                        <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">4</span>
+                            下一周实施计划
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead>
+                                    <tr>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">任务阶段</th>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">时间（天）</th>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">具体任务</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">电机选型调研</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">
+                                            1. 按"高度＜5cm、直径＜8cm、支持下盘自转、高转速适配"筛选电机型号；<br>
+                                            2. 对比不同品牌电机的精度与价格，确定候选清单。
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">部件规格确认</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">
+                                            1. 与玻璃加工商家沟通：确认下盘凹槽尺寸、玻璃厚度、可拆卸安装结构；<br>
+                                            2. 确定千分表/游标卡尺、橡胶圈、定位轴承的规格参数。
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">采购清单整理</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">
+                                            1. 汇总电机、玻璃盘、测量工具、密封件、定位轴承的型号、数量、预算；<br>
+                                            2. 核对清单与光谱仪适配性、原项目预算，确保成本可控。
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 预算估算 -->
+                    <div>
+                        <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">5</span>
+                            预算估算（下一周采购相关）
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead>
+                                    <tr>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">类别</th>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">成本（人民币）</th>
+                                        <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">说明</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">电机</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">200-300</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">按高转速、小尺寸（高＜5cm，直径＜8cm）选型，含底座配件。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">玻璃盘（上下）</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">150-200</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">定制玻璃材质，含下盘凹槽加工、可拆卸结构设计。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">测量工具</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">80-120</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">选用高精度型号，确保间距测量准确。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">辅助部件</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">50-80</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">橡胶圈需适配轴下安装，定位轴承保障旋转精度。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">小计</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-500">480-700</td>
+                                        <td class="px-6 py-4 text-sm text-gray-500">符合原项目机械组件预算框架，预留调整空间。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 预期成果和结论 -->
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">6</span>
+                                预期成果
+                            </h3>
+                            <ul class="space-y-2 pl-5">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa fa-arrow-right text-primary mt-1"></i>
+                                    <span>输出电机候选清单：明确2-3款符合尺寸、精度、转速要求的电机型号，含参数对比与选型建议。</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa fa-arrow-right text-primary mt-1"></i>
+                                    <span>确定关键部件规格文档：清晰记录玻璃盘、测量工具、辅助部件的定制/采购参数，可直接用于对接供应商。</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa fa-arrow-right text-primary mt-1"></i>
+                                    <span>形成下一周采购执行计划：明确采购渠道、下单时间节点，确保部件能按时到货，不影响后续机械组装。</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-heading font-semibold text-xl mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">7</span>
+                                结论
+                            </h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                本次会议明确的机械结构优化要求（如尺寸限制、密封设计、精度控制），是确保油品成分测试仪适配光谱仪、实现精准油膜测量的关键前提。下一周需重点推进电机选型与部件规格确认，严格按"上盘不动下盘动、小尺寸高适配、高精度强密封"的原则执行，为后续机械系统集成与辐射探测模块对接（原项目核心目标）奠定基础。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目提案 -->
+    <section id="proposal" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">项目提案</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">
+                    Development of an Oil Composition Tester Using Radiation Detection and Precision Mechanical Control
+                </p>
+                <p class="text-gray-500 mt-2">Yueqi Jiang, Chenyue Ma, Yingqi Lan</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- 侧边导航 -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <h3 class="font-heading font-semibold text-lg mb-4 pb-2 border-b border-gray-100">提案目录</h3>
+                        <nav class="space-y-3">
+                            <a href="#intro-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Introduction</span>
+                            </a>
+                            <a href="#objectives-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Project Objectives</span>
+                            </a>
+                            <a href="#methodology-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Methodology</span>
+                            </a>
+                            <a href="#implementation-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Implementation Plan</span>
+                            </a>
+                            <a href="#budget-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Budget Estimate</span>
+                            </a>
+                            <a href="#outcomes-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Expected Outcomes</span>
+                            </a>
+                            <a href="#conclusion-en" class="block text-gray-700 hover:text-primary transition-custom py-1 flex items-center gap-2">
+                                <i class="fa fa-angle-right text-xs"></i>
+                                <span>Conclusion</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- 主要内容 -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 space-y-8">
+                        <!-- Introduction -->
+                        <div id="intro-en">
+                            <h3 class="font-heading font-semibold text-xl mb-4">1. Introduction</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Accurate analysis of oil composition, particularly the distribution of oil and water phases, is critical in industries such as petroleum refining, environmental monitoring, and petrochemical engineering. Traditional methods (e.g., chromatography, centrifugation) often suffer from limitations in speed, precision, or operational complexity. This project aims to develop an Oil Composition Tester that uses targeted radiation to detect molecular characteristics of oil and water layers, integrated with a precision mechanical system for controlled sample analysis. The device will enable rapid, non-invasive, and accurate determination of oil composition, with applications in quality control, process optimization, and environmental assessments.
+                            </p>
+                        </div>
+                        
+                        <!-- Project Objectives -->
+                        <div id="objectives-en">
+                            <h3 class="font-heading font-semibold text-xl mb-4">2. Project Objectives</h3>
+                            <ol class="list-decimal pl-5 space-y-2">
+                                <li class="text-gray-700">Design and Fabricate a Precision Mechanical System: Create a parallel-plate assembly with sealing, fluid handling, and precise actuation to hold and manipulate oil samples.</li>
+                                <li class="text-gray-700">Develop a Radiation-Based Detection System: Implement a radiation spectroscopy setup to measure molecular signatures of oil and water components.</li>
+                                <li class="text-gray-700">Integrate an Embedded Control System: Build a microcontroller-based system for automated mechanical actuation, data acquisition, and preliminary composition analysis.</li>
+                                <li class="text-gray-700">Validate Performance: Test the prototype with standard oil-water mixtures to verify accuracy, repeatability, and reliability.</li>
+                            </ol>
+                        </div>
+                        
+                        <!-- Methodology -->
+                        <div id="methodology-en">
+                            <h3 class="font-heading font-semibold text-xl mb-4">3. Methodology</h3>
+                            
+                            <div class="space-y-4 pl-2">
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">3.1 Mechanical Design</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>
+                                            <strong>Parallel Plate Assembly:</strong>
+                                            <ul class="list-circle pl-5 mt-1 space-y-1">
+                                                <li>Construct upper and lower plates with strict parallelism (gap tolerance < 0.1 mm, "<5 头发丝" as referenced). The lower plate is stationary, while the upper plate rotates ("一转一定") to ensure uniform sample interaction.</li>
+                                                <li>Incorporate fluid ports for sample injection and excess oil removal, with rubber sealing rings to prevent leakage.</li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>Actuation and Leveling:</strong>
+                                            <ul class="list-circle pl-5 mt-1 space-y-1">
+                                                <li>Use precision lead screws (丝杆) driven by stepper motors for vertical positioning of the upper plate.</li>
+                                                <li>Integrate a gyroscope-based leveling system to maintain parallelism during operation, addressing mechanical stability challenges.</li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>Sealing Mechanism:</strong>
+                                            <ul class="list-circle pl-5 mt-1 space-y-1">
+                                                <li>Implement rubber O-rings or custom seals to isolate the sample chamber, ensuring a controlled environment for radiation detection.</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">3.2 Radiation Detection System</h4>
+                                    <!-- 内容省略 -->
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">3.3 Embedded Control System</h4>
+                                    <!-- 内容省略 -->
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">3.4 Software Development</h4>
+                                    <!-- 内容省略 -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Implementation Plan -->
+                        <div id="implementation-en">
+                            <h3 class="font-heading font-semibold text-xl mb-4">4. Implementation Plan</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phase</th>
+                                            <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration (Months)</th>
+                                            <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tasks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Literature Review & Design</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1–2</td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">
+                                                Research oil composition testing, radiation spectroscopy, and precision mechanics.<br>
+                                                Draft CAD models for mechanical components.<br>
+                                                Select components (radiation source, detector, MCU, motors).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Mechanical Fabrication</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3–4</td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">
+                                                Manufacture/3D-print mechanical parts (plates, lead screw mounts, seals).<br>
+                                                Assemble mechanical system (plates, motors, lead screws, sealing).
+                                            </td>
+                                        </tr>
+                                        <!-- 其他阶段省略 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- 其他部分省略 -->
+                        
+                        <!-- Conclusion -->
+                        <div id="conclusion-en">
+                            <h3 class="font-heading font-semibold text-xl mb-4">7. Conclusion</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                This project addresses a critical need for rapid, precise oil composition testing in multiple industries. By integrating radiation spectroscopy with precision mechanical engineering and embedded control, the Oil Composition Tester will offer a novel solution for non-invasive, automated oil analysis. The outcomes will contribute to both academic knowledge and practical industrial applications, showcasing the potential of interdisciplinary engineering in solving real-world problems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 时间线 -->
+    <section id="timeline" class="py-16 md:py-24 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">项目时间线</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">
+                    项目实施阶段与关键里程碑，确保项目按计划推进并达成预期目标
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- 中心线 -->
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 transform md:translate-x-[-0.25rem]"></div>
+                
+                <!-- 时间线项目 -->
+                <div class="space-y-12">
+                    <!-- 阶段1 -->
+                    <div class="relative flex flex-col md:flex-row items-start">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+                            <h3 class="font-heading font-semibold text-xl mb-2">文献综述与设计</h3>
+                            <p class="text-gray-600 mb-2">1-2个月</p>
+                            <p class="text-gray-700">研究油品成分测试、辐射光谱学和精密机械；起草机械部件的CAD模型；选择组件（辐射源、探测器、MCU、电机）。</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-primary transform -translate-x-1/2 flex items-center justify-center z-10">
+                            <span class="text-white font-medium text-sm">1</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-1 md:order-2">
+                            <div class="hidden md:block h-24 w-24 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fa fa-book text-primary text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段2 -->
+                    <div class="relative flex flex-col md:flex-row items-start">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+                            <div class="hidden md:block h-24 w-24 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="fa fa-cogs text-secondary text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-secondary transform -translate-x-1/2 flex items-center justify-center z-10">
+                            <span class="text-white font-medium text-sm">2</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-1 md:order-2">
+                            <h3 class="font-heading font-semibold text-xl mb-2">机械制造</h3>
+                            <p class="text-gray-600 mb-2">3-4个月</p>
+                            <p class="text-gray-700">制造/3D打印机械零件（板、丝杠支架、密封件）；组装机械系统（板、电机、丝杠、密封件）。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段3 -->
+                    <div class="relative flex flex-col md:flex-row items-start">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-6 md:mt-0">
+                            <h3 class="font-heading font-semibold text-xl mb-2">电子与嵌入式开发</h3>
+                            <p class="text-gray-600 mb-2">5-6个月</p>
+                            <p class="text-gray-700">设计和制造用于MCU、电机驱动器和探测器接口的PCB；为控制逻辑、数据采集和校准编写MCU程序；集成辐射探测系统。</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-accent transform -translate-x-1/2 flex items-center justify-center z-10">
+                            <span class="text-white font-medium text-sm">3</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-1 md:order-2">
+                            <div class="hidden md:block h-24 w-24 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <i class="fa fa-microchip text-accent text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段4和5省略 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预算 -->
+    <section id="budget" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">项目预算</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">
+                    项目各组成部分的预算分配，总预算约2000美元
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 预算图表 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="font-heading font-semibold text-lg mb-6">预算分配</h3>
+                    <div class="h-80">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- 预算详情 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="font-heading font-semibold text-lg mb-6">预算详情</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-primary/5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-primary"></div>
+                                <span>机械组件</span>
+                            </div>
+                            <span class="font-medium">$500</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-secondary/5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-secondary"></div>
+                                <span>电子元件</span>
+                            </div>
+                            <span class="font-medium">$800</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-accent/5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-accent"></div>
+                                <span>辐射源（如需要）</span>
+                            </div>
+                            <span class="font-medium">$300</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-gray-400"></div>
+                                <span>软件与工具</span>
+                            </div>
+                            <span class="font-medium">$200</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-gray-500"></div>
+                                <span>应急费用</span>
+                            </div>
+                            <span class="font-medium">$200</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-gray-50 border-t border-gray-100 mt-2">
+                            <span class="font-semibold">总计</span>
+                            <span class="font-bold text-lg">$2000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-flask text-primary text-2xl"></i>
+                        <span class="font-heading font-bold text-xl">油品成分测试仪项目</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        结合辐射探测与精密机械控制技术，开发高精度油品成分分析设备，为相关行业提供快速、准确的油成分检测方案。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom">
+                            <i class="fa fa-envelope text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom">
+                            <i class="fa fa-file-pdf-o text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-semibold text-lg mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#overview" class="text-gray-400 hover:text-white transition-custom">项目概述</a></li>
+                        <li><a href="#meeting" class="text-gray-400 hover:text-white transition-custom">会议纪要</a></li>
+                        <li><a href="#proposal" class="text-gray-400 hover:text-white transition-custom">项目提案</a></li>
+                        <li><a href="#timeline" class="text-gray-400 hover:text-white transition-custom">时间线</a></li>
+                        <li><a href="#budget" class="text-gray-400 hover:text-white transition-custom">预算</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-semibold text-lg mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-user text-primary mt-1"></i>
+                            <span class="text-gray-400">Yueqi Jiang, Chenyue Ma, Yingqi Lan</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-envelope text-primary mt-1"></i>
+                            <span class="text-gray-400">project@example.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-university text-primary mt-1"></i>
+                            <span class="text-gray-400">相关学术机构</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+                <p>© 2023 油品成分测试仪开发项目. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+        
+        // 预算图表
+        const ctx = document.getElementById('budgetChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['机械组件', '电子元件', '辐射源', '软件与工具', '应急费用'],
+                datasets: [{
+                    data: [500, 800, 300, 200, 200],
+                    backgroundColor: [
+                        '#165DFF',
+                        '#36CFC9',
+                        '#722ED1',
+                        '#86909C',
+                        '#C9CDD4'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            boxWidth: 10
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: $${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                document.getElementById('mobile-menu').classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
